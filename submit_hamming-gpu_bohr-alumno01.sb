@@ -1,0 +1,11 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno01/lab6
+
+# Cargamos el modulo que luego descargaremos al acabar
+module load anaconda/2025.06
+
+# Ejecutamos el notebook con 2 variables (N y LENGHT respectivamente)
+ipython hamming-gpu-alumno01.ipynb $1 $2
+
+module unload anaconda/2025.06
