@@ -1,0 +1,12 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno01/lab6
+
+# Cargamos el módulo anaconda
+module load anaconda/2025.06
+
+# Ejecutamos el notebook con los parámetros posicionales (los tomará cuando ejecutemos el SBATCH en linea de comandos)
+ipython k-mers-gpu-alumno01.ipynb $1 $2
+
+# Descargamos el módulo
+module unload anaconda/2025.06
